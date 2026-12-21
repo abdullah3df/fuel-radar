@@ -1,0 +1,210 @@
+/* FuelRadar — accessibility-monitoring service site for fuel-radar.de (preview build, publish 2027-01-19) */
+:root{
+  --ink:#0c1524; --ink2:#3d4f68; --mut:#5b6f89;
+  --bg:#ffffff; --bg2:#eef3f9; --bg3:#e3ecf6;
+  --navy:#0a1f3c; --navy2:#061528;
+  --blue:#0b5cad; --blue-d:#084a8a; --sky:#3d8bfd;
+  --gold:#ffc94d; --gold-d:#8a6100;
+  --ok:#0e7a3d; --bad:#b3261e;
+  --line:#c7d5e6; --card:#ffffff;
+  --r:14px; --sh:0 10px 30px rgba(6,21,40,.12);
+  --fd:"Fraunces","Iowan Old Style",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px}
+img,svg{max-width:100%}
+a{color:var(--blue-d)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--sky);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:12px 18px;z-index:60;font-weight:700}
+.skip:focus{left:10px;top:10px;color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* Header */
+header.site{position:sticky;top:0;z-index:40;background:rgba(6,21,40,.97);color:#fff;box-shadow:0 2px 14px rgba(6,21,40,.25)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:21px;color:#fff;text-decoration:none;letter-spacing:.2px;display:flex;align-items:center;gap:10px;min-height:48px}
+.logo .mark{width:34px;height:34px;flex:0 0 34px}
+.logo em{font-style:normal;color:var(--gold)}
+nav.main{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+nav.main a{color:#e8eef6;text-decoration:none;font-weight:600;padding:12px 12px;border-radius:8px;min-height:48px;display:inline-flex;align-items:center}
+nav.main a:hover{background:rgba(255,255,255,.12);color:#fff}
+nav.main a.cta{background:var(--gold);color:#231a00;font-weight:800}
+nav.main a.cta:hover{background:#ffd97a}
+.lang{display:flex;gap:2px;margin-left:8px;border:1px solid rgba(255,255,255,.35);border-radius:8px;overflow:hidden}
+.lang a{padding:12px 13px;color:#cfe0f2;text-decoration:none;font-weight:700;min-height:48px;display:inline-flex;align-items:center}
+.lang a[aria-current="true"]{background:#fff;color:var(--navy2)}
+
+/* Hero — layered luxury ambience: pointer glow (via --mx/--my from app.js),
+   faint radar rings, and a slow rotating radar sweep. All decorative layers
+   are pointer-events:none and animation-free under prefers-reduced-motion. */
+.hero{position:relative;overflow:hidden;color:#fff;padding:60px 0 54px;
+  background:
+    radial-gradient(560px circle at var(--mx,80%) var(--my,16%), rgba(255,201,77,.13), rgba(255,201,77,0) 65%),
+    linear-gradient(160deg,var(--navy) 0%,var(--navy2) 70%)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 84% -12%, rgba(255,201,77,.12), rgba(255,201,77,0) 42%),
+    repeating-radial-gradient(circle at 84% -12%, rgba(141,184,238,.055) 0 1px, rgba(141,184,238,0) 1px 119px)}
+.hero::after{content:"";position:absolute;left:84%;top:-12%;width:1500px;height:1500px;margin:-750px 0 0 -750px;
+  border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 0deg, rgba(255,201,77,.10), rgba(255,201,77,.025) 42deg, rgba(255,201,77,0) 84deg);
+  animation:radarSpin 28s linear infinite}
+@keyframes radarSpin{to{transform:rotate(360deg)}}
+.hero .wrap{display:grid;grid-template-columns:1fr;gap:34px;position:relative;z-index:1}
+@media(min-width:920px){.hero .wrap{grid-template-columns:1.15fr .85fr;align-items:center}}
+.eyebrow{display:inline-block;background:rgba(255,201,77,.16);color:var(--gold);border:1px solid rgba(255,201,77,.5);
+  font-weight:700;font-size:14px;padding:5px 12px;border-radius:999px;margin:0 0 16px}
+.hero h1{font-family:var(--fd);font-weight:600;font-size:38px;line-height:1.08;margin:0 0 18px;letter-spacing:-.022em}
+@media(min-width:760px){.hero h1{font-size:57px}}
+.hero h1 .hl{font-style:italic;color:var(--gold)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .hero h1 .hl{background:linear-gradient(97deg,#ffe9a8 0%,var(--gold) 42%,#eda93a 78%,var(--gold) 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+}
+.hero p.lead{font-size:20px;color:#dbe7f5;margin:0 0 26px;max-width:36em}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#231a00;font-weight:800;
+  padding:14px 26px;border-radius:10px;text-decoration:none;border:2px solid var(--gold);font-size:18px;min-height:54px}
+.btn:hover{background:#ffd97a}
+.btn.ghost{background:transparent;color:#fff;border-color:#9db8d6}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.hero .note{color:#b9cadd;font-size:15px;margin:16px 0 0}
+
+/* Sample report card in hero */
+.reportcard{background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;
+  border:1px solid rgba(255,201,77,.45);
+  box-shadow:0 30px 60px -18px rgba(3,10,22,.55),0 12px 24px rgba(3,10,22,.35),0 0 0 6px rgba(255,201,77,.07)}
+.rc-head{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:18px 22px}
+.rc-id h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 5px;font-weight:800}
+.rc-shop{font-size:19px;font-weight:800;margin:0;line-height:1.25}
+.rc-meta{color:#b9cadd;font-size:13px;margin:3px 0 0}
+.rc-score{flex:0 0 auto;text-align:center}
+.rc-score svg{width:66px;height:66px;display:block;margin:0 auto}
+.rc-score .ring-bg{fill:none;stroke:rgba(255,255,255,.18);stroke-width:7}
+.rc-score .ring-val{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;stroke-dasharray:116.9 188.5}
+.rc-score text{fill:#fff;font-size:21px;font-weight:800}
+.rc-score span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#b9cadd;margin-top:3px;max-width:88px}
+.rc-body{padding:4px 22px 8px}
+.finding{display:flex;gap:12px;padding:13px 0;border-top:1px solid #dce6f2}
+.finding:first-child{border-top:0}
+.sev{flex:0 0 auto;display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;letter-spacing:.05em;
+  padding:4px 10px;border-radius:999px;height:fit-content;margin-top:2px;border:1px solid transparent}
+.sev::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px}
+.sev.crit{background:#fdeceb;color:var(--bad);border-color:#f5c6c2}
+.sev.warn{background:#fff3d6;color:var(--gold-d);border-color:#ecd9a0}
+.finding p{margin:0;font-size:15.5px}
+.finding p b{display:block;font-size:16px;color:var(--navy2)}
+.finding .det{display:block;color:var(--ink2);font-size:14.5px;margin-top:1px}
+.wcag{display:inline-block;background:var(--bg3);color:var(--navy2);font-size:12px;font-weight:700;
+  padding:1px 7px;border-radius:6px;margin-left:6px;white-space:nowrap}
+.rc-foot{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:13px 22px;font-size:14px}
+.rc-foot-l b{color:var(--gold);font-size:17px}
+.rc-foot-r{color:#cfdff2}
+@media(max-width:480px){
+  .rc-head{padding:16px 18px}.rc-body{padding:4px 18px 8px}.rc-foot{padding:12px 18px}
+  .rc-score svg{width:58px;height:58px}
+}
+
+/* Sections */
+section{padding:52px 0}
+section.alt{background:var(--bg2)}
+/* "How it works" — colour-blend wash: ivory → pale gold → soft blue-grey,
+   harmonised with the navy/gold system; cards gain matching depth */
+section.how{background:
+  radial-gradient(880px 460px at 10% -8%, rgba(255,201,77,.22), rgba(255,201,77,0) 60%),
+  radial-gradient(760px 520px at 106% 112%, rgba(61,139,253,.15), rgba(61,139,253,0) 62%),
+  linear-gradient(155deg,#fdfaf1 0%,#f8edd1 36%,#eef0e8 64%,#e2ebf6 100%)}
+section.how .card{border-color:rgba(176,141,44,.38);
+  box-shadow:0 18px 36px rgba(6,21,40,.10),inset 0 1px 0 rgba(255,255,255,.9)}
+section.how .step-n{background:linear-gradient(150deg,#14335f,var(--navy2));
+  box-shadow:0 8px 16px rgba(6,21,40,.28),inset 0 1px 0 rgba(255,255,255,.25)}
+h2.sec{font-family:var(--fd);font-weight:600;font-size:31px;margin:0 0 10px;color:var(--navy2);letter-spacing:-.018em}
+p.sub{color:var(--ink2);max-width:46em;margin:0 0 26px;font-size:18px}
+h3{font-size:19px;margin:0 0 8px;color:var(--navy2)}
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c2{grid-template-columns:1fr 1fr}.grid.c4{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1020px){.grid.c4{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.card .ic{width:46px;height:46px;border-radius:12px;background:var(--bg3);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.card .ic svg{width:26px;height:26px}
+ul.check{list-style:none;padding:0;margin:0}
+ul.check li{padding:9px 0 9px 34px;position:relative;border-bottom:1px solid var(--line)}
+ul.check li:last-child{border-bottom:0}
+ul.check li::before{content:"";position:absolute;left:2px;top:14px;width:16px;height:9px;
+  border-left:4px solid var(--ok);border-bottom:4px solid var(--ok);transform:rotate(-45deg)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+/* Stat cards — glossy glass-navy surface, fine animated gold frame, slow sheen sweep */
+.stat{position:relative;overflow:hidden;isolation:isolate;color:#fff;border-radius:var(--r);padding:20px;
+  border:1px solid transparent;
+  background:
+    linear-gradient(155deg,#173a68 0%,var(--navy) 46%,var(--navy2) 100%) padding-box,
+    linear-gradient(115deg,#8a6100 0%,var(--gold) 28%,#fff3c4 50%,var(--gold) 72%,#8a6100 100%) border-box;
+  background-size:auto,300% 300%;
+  box-shadow:0 16px 34px rgba(6,21,40,.26),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -14px 26px rgba(0,0,0,.22);
+  animation:statFrame 11s ease-in-out infinite alternate}
+@keyframes statFrame{from{background-position:0 0,0% 50%}to{background-position:0 0,100% 50%}}
+.stat::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(112deg,transparent 32%,rgba(255,236,180,.13) 45%,rgba(255,255,255,.20) 50%,rgba(255,236,180,.13) 55%,transparent 68%);
+  transform:translateX(-130%);animation:statSheen 7.5s ease-in-out infinite}
+@keyframes statSheen{0%,52%{transform:translateX(-130%)}82%,100%{transform:translateX(130%)}}
+.stats .stat:nth-child(2)::before{animation-delay:1.3s}
+.stats .stat:nth-child(3)::before{animation-delay:2.6s}
+.stats .stat:nth-child(4)::before{animation-delay:3.9s}
+.stat .n,.stat p{position:relative;z-index:1}
+.stat .n{font-family:var(--fd);font-size:30px;font-weight:600;letter-spacing:-.01em;color:var(--gold);line-height:1.15}
+.stat p{margin:4px 0 0;color:#cfdff2;font-size:15px}
+.step-n{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;
+  font-weight:800;align-items:center;justify-content:center;margin-bottom:12px}
+
+/* Pricing */
+.price-card{display:flex;flex-direction:column}
+.price-card .price{font-size:32px;font-weight:800;color:var(--navy2);margin:4px 0 2px}
+.price-card .per{color:var(--mut);font-size:15px;font-weight:600}
+.price-card ul{margin:12px 0 20px;padding-left:20px}
+.price-card ul li{margin:6px 0}
+.price-card .btn{margin-top:auto;width:100%}
+.price-card.featured{border:3px solid var(--navy);box-shadow:var(--sh);position:relative}
+.tag{display:inline-block;background:var(--navy);color:#fff;font-size:13px;font-weight:700;padding:4px 11px;border-radius:999px;margin-bottom:10px;width:fit-content}
+.btn.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.dark:hover{background:var(--navy2)}
+
+/* Form */
+form.scan{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--sh)}
+form.scan label{display:block;font-weight:700;margin:0 0 6px}
+form.scan input{width:100%;padding:13px;border:2px solid #7d92ab;border-radius:8px;font-size:17px;margin:0 0 16px;min-height:52px}
+form.scan button{background:var(--navy);color:#fff;font-weight:800;border:0;border-radius:10px;
+  padding:14px 26px;font-size:18px;cursor:pointer;width:100%;min-height:56px}
+form.scan button:hover{background:var(--navy2)}
+.hint{font-size:14.5px;color:var(--ink2);margin:-6px 0 14px}
+.status{margin:14px 0 0;font-weight:700}
+.trust{border:1px solid var(--line);border-left:6px solid var(--ok);border-radius:10px;background:#fff;padding:20px 22px;margin-top:22px}
+details{border:1px solid var(--line);border-radius:10px;background:#fff;margin:0 0 10px;padding:2px 20px}
+summary{font-weight:700;cursor:pointer;padding:14px 0;color:var(--navy2);min-height:48px}
+details p{padding-bottom:16px;margin:0}
+.ctaband{position:relative;overflow:hidden;color:#fff;border-radius:0;
+  background:
+    radial-gradient(520px circle at var(--mx,50%) var(--my,50%), rgba(255,201,77,.12), rgba(255,201,77,0) 65%),
+    linear-gradient(160deg,var(--navy),var(--navy2))}
+.ctaband .wrap{position:relative;z-index:1}
+.ctaband h2{font-family:var(--fd);font-weight:600;letter-spacing:-.018em;color:#fff;font-size:31px;margin:0 0 10px}
+.ctaband p{color:#dbe7f5;max-width:44em}
+footer.site{background:var(--navy2);color:#cfdff2;padding:38px 0;font-size:15.5px}
+footer.site a{color:#fff}
+footer.site .cols{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){footer.site .cols{grid-template-columns:1.4fr 1fr 1fr}}
+.small{font-size:14.5px;color:var(--mut)}
+footer.site .small{color:#9db8d6}
+strong.law{color:var(--navy2)}
+
+/* Reduced motion: every decorative animation off, sheen hidden */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .stat,.stat::before,.hero::after{animation:none!important}
+  .stat::before{display:none}
+}

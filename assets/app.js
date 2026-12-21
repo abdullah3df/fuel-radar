@@ -24,6 +24,29 @@
   };
   var lang = (document.documentElement.lang || "en").slice(0, 2);
   var t = T[lang] || T.en;
+  /* Decorative pointer glow for the dark bands (.hero / .ctaband): the CSS reads
+     --mx/--my to position a soft gold radial glow. Fine pointers only, rAF-throttled,
+     and fully disabled when the user prefers reduced motion. */
+  try {
+    var finePointer = window.matchMedia("(pointer: fine)").matches;
+    var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (finePointer && !reducedMotion) {
+      document.querySelectorAll(".hero, .ctaband").forEach(function (zone) {
+        var raf = null;
+        zone.addEventListener("pointermove", function (e) {
+          if (raf) return;
+          raf = requestAnimationFrame(function () {
+            var r = zone.getBoundingClientRect();
+            if (r.width && r.height) {
+              zone.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+              zone.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+            }
+            raf = null;
+          });
+        });
+      });
+    }
+  } catch (err) { /* decorative only — never block the page */ }
   var form = document.getElementById("scanForm");
   if (!form) return;
   var status = document.getElementById("formStatus");
