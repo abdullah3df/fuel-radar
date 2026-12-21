@@ -222,6 +222,20 @@ ul.check li::before{content:"";position:absolute;left:2px;top:14px;width:16px;he
 .btn.dark{background:var(--navy);border-color:var(--navy);color:#fff}
 .btn.dark:hover{background:var(--navy2)}
 
+/* 3-day free trial strip — gold-framed navy band (pricing section + free-check page) */
+.trialband{position:relative;overflow:hidden;margin:22px 0;border-radius:var(--r);
+  border:1px solid transparent;
+  background:
+    linear-gradient(160deg,var(--navy) 0%,var(--navy2) 78%) padding-box,
+    linear-gradient(115deg,#8a6100 0%,var(--gold) 30%,#fff3c4 50%,var(--gold) 70%,#8a6100 100%) border-box;
+  color:#fff;padding:26px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;
+  box-shadow:0 16px 34px rgba(6,21,40,.22),inset 0 1px 0 rgba(255,255,255,.14)}
+.trialband .tb-text{flex:1 1 400px;min-width:min(100%,400px)}
+.trialband h3{font-family:var(--fd);font-weight:600;font-size:24px;letter-spacing:-.015em;color:#fff;margin:0 0 5px}
+.trialband h3 .hl{font-style:italic;color:var(--gold)}
+.trialband p{margin:0;color:#dbe7f5}
+.trialband .btn{flex:0 0 auto}
+
 /* Form */
 form.scan{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--sh)}
 form.scan label{display:block;font-weight:700;margin:0 0 6px}

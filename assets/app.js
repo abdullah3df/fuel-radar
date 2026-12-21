@@ -10,14 +10,14 @@
     en: {
       missing: "Please enter both your shop address and your email address.",
       sending: "Sending your request…",
-      ok: function (e) { return "Thank you — your request is with us. We will email your free results to " + e + "."; },
+      ok: function (e) { return "Thank you — your request is with us. We will email your free results to " + e + ". That email also tells you how to claim 3 days of full monitoring, free."; },
       fail: "The direct send did not go through, so we will open your email program instead — just press send there.",
       subject: "Free accessibility check request — "
     },
     de: {
       missing: "Bitte geben Sie sowohl die Adresse Ihres Shops als auch Ihre E-Mail-Adresse ein.",
       sending: "Ihre Anfrage wird gesendet…",
-      ok: function (e) { return "Vielen Dank — Ihre Anfrage ist bei uns eingegangen. Wir senden Ihre kostenlosen Ergebnisse an " + e + "."; },
+      ok: function (e) { return "Vielen Dank — Ihre Anfrage ist bei uns eingegangen. Wir senden Ihre kostenlosen Ergebnisse an " + e + ". In dieser E-Mail erfahren Sie auch, wie Sie 3 Tage volles Monitoring kostenlos erhalten."; },
       fail: "Der direkte Versand hat nicht funktioniert. Wir öffnen stattdessen Ihr E-Mail-Programm — dort einfach auf Senden tippen.",
       subject: "Kostenlose Barrierefreiheits-Prüfung — "
     }
