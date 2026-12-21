@@ -36,6 +36,54 @@ nav.main a.cta:hover{background:#ffd97a}
 .lang{display:flex;gap:2px;margin-left:8px;border:1px solid rgba(255,255,255,.35);border-radius:8px;overflow:hidden}
 .lang a{padding:12px 13px;color:#cfe0f2;text-decoration:none;font-weight:700;min-height:48px;display:inline-flex;align-items:center}
 .lang a[aria-current="true"]{background:#fff;color:var(--navy2)}
+.navlinks{display:flex;align-items:center;gap:4px}
+section[id]{scroll-margin-top:84px}
+
+/* Hamburger button — desktop-hidden; gold bars that morph into an X when open */
+.nav-toggle{display:none;width:48px;height:48px;flex:0 0 48px;padding:0;cursor:pointer;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.38);border-radius:10px;
+  align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.nav-toggle .bar{display:block;width:22px;height:3px;border-radius:2px;background:var(--gold);
+  transition:transform .22s ease,opacity .18s ease}
+.nav-toggle[aria-expanded="true"] .bar:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] .bar:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] .bar:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.nav-toggle:hover{background:rgba(255,255,255,.12)}
+
+/* Mobile header — one slim sticky row: logo | compact CTA + language | menu button.
+   The section links move into a designed dropdown panel hung under the bar. */
+@media(max-width:900px){
+  header.site .wrap{flex-wrap:nowrap;padding-top:8px;padding-bottom:8px;padding-left:14px;padding-right:14px;gap:6px}
+  .logo{font-size:17px;gap:7px;white-space:nowrap}
+  .logo .mark{width:27px;height:27px;flex-basis:27px}
+  nav.main{flex-wrap:nowrap;gap:6px;margin-left:auto;min-width:0}
+  nav.main a.cta{padding:9px 11px;min-height:42px;font-size:14px;border-radius:9px;white-space:nowrap}
+  .lang{margin-left:0}
+  .lang a{padding:7px 8px;min-height:40px;font-size:13px}
+  .nav-toggle{display:inline-flex}
+  .navlinks{position:absolute;top:100%;left:0;right:0;z-index:39;
+    flex-direction:column;align-items:stretch;gap:0;
+    padding:8px 20px 12px;
+    background:linear-gradient(165deg,#0e2c55 0%,var(--navy2) 80%);
+    border-top:1px solid rgba(255,201,77,.4);
+    box-shadow:0 26px 34px rgba(3,10,22,.4);
+    opacity:0;visibility:hidden;transform:translateY(-8px);
+    transition:opacity .22s ease,transform .22s ease,visibility 0s linear .22s}
+  .navlinks.open{opacity:1;visibility:visible;transform:none;
+    transition:opacity .22s ease,transform .22s ease}
+  nav.main .navlinks a{display:flex;align-items:center;min-height:52px;padding:12px 4px;
+    border-radius:0;border-bottom:1px solid rgba(255,255,255,.09);font-size:16.5px}
+  nav.main .navlinks a:last-child{border-bottom:0}
+  nav.main .navlinks a:hover{background:transparent;color:var(--gold)}
+}
+@media(max-width:380px){
+  header.site .wrap{padding-left:10px;padding-right:10px;gap:5px}
+  .logo{font-size:16px}
+  .logo .mark{width:24px;height:24px;flex-basis:24px}
+  nav.main{gap:5px}
+  nav.main a.cta{padding:8px 9px;font-size:13px}
+  .lang a{padding:6px 6px;font-size:12.5px}
+}
 
 /* Hero — layered luxury ambience: pointer glow (via --mx/--my from app.js),
    faint radar rings, and a slow rotating radar sweep. All decorative layers
@@ -207,4 +255,5 @@ strong.law{color:var(--navy2)}
   html{scroll-behavior:auto}
   .stat,.stat::before,.hero::after{animation:none!important}
   .stat::before{display:none}
+  .navlinks,.nav-toggle .bar{transition:none!important}
 }

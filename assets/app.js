@@ -47,6 +47,40 @@
       });
     }
   } catch (err) { /* decorative only — never block the page */ }
+  /* Mobile header menu: the hamburger button toggles the section-links panel.
+     Closes on link tap, on any tap outside the panel/button, and on Escape
+     (focus returns to the button). Reset when leaving the mobile breakpoint. */
+  var navToggle = document.querySelector(".nav-toggle");
+  var navPanel = document.getElementById("navLinks");
+  if (navToggle && navPanel) {
+    var setNav = function (open) {
+      navPanel.classList.toggle("open", open);
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    navToggle.addEventListener("click", function () {
+      setNav(!navPanel.classList.contains("open"));
+    });
+    navPanel.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setNav(false);
+    });
+    document.addEventListener("click", function (e) {
+      if (navPanel.classList.contains("open") &&
+          !e.target.closest(".navlinks") && !e.target.closest(".nav-toggle")) {
+        setNav(false);
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && navPanel.classList.contains("open")) {
+        setNav(false);
+        navToggle.focus();
+      }
+    });
+    try {
+      window.matchMedia("(max-width: 900px)").addEventListener("change", function (e) {
+        if (!e.matches) setNav(false);
+      });
+    } catch (err) { /* older browser — panel state is cosmetic there */ }
+  }
   var form = document.getElementById("scanForm");
   if (!form) return;
   var status = document.getElementById("formStatus");
